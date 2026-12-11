@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Home, BriefcaseBusiness, BrainCircuit, FolderKanban, Newspaper, UserRound,
+  Home, BrainCircuit, FolderKanban, Newspaper,
   Mail, Menu, X, ArrowUpRight, ExternalLink, Cpu, Activity, Zap, Factory,
   Database, ShieldCheck, RadioTower, ChevronRight, Github, Linkedin, FileText,
   GraduationCap, Wrench, Search
@@ -128,17 +128,20 @@ const experience = [
 
 const navItems = [
   { label: 'Home', icon: Home, target: 'home' },
-  { label: 'Portfolio', icon: BriefcaseBusiness, target: 'projects' },
-  { label: 'Portfolio AI', icon: BrainCircuit, target: 'industrial-ai' },
   { label: 'Projects', icon: FolderKanban, target: 'projects' },
+  { label: 'Portfolio AI', icon: BrainCircuit, target: 'industrial-ai' },
   { label: 'Experience', icon: Wrench, target: 'experience' },
   { label: 'Publications', icon: Newspaper, target: 'published' },
-  { label: 'About', icon: UserRound, target: 'about' },
   { label: 'Contact', icon: Mail, target: 'contact' }
 ];
 
 function Visual({ kind, icon: Icon }) {
   return <div className={`project-visual ${kind}`}>
+    <div className="visual-grid" aria-hidden="true"></div>
+    <div className="visual-scan" aria-hidden="true"></div>
+    <div className="visual-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
     <div className="visual-orbit orbit-a"></div><div className="visual-orbit orbit-b"></div>
     <div className="visual-center"><Icon size={42} strokeWidth={1.35}/></div>
     <span className="visual-code">INDUSTRY / {kind.toUpperCase()}</span>
@@ -181,7 +184,8 @@ export default function App() {
       </nav>
       <div className="sidebar-bottom">
         <div className="availability"><span></span> Open to opportunities</div>
-        <div className="sidebar-social"><a href="https://www.linkedin.com/in/shivsaipanchal07/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/></a><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a><a href="mailto:shivsaipanchal7@gmail.com" aria-label="Email"><Mail size={15}/></a></div>
+        <div className="sidebar-social"><a href="https://www.linkedin.com/in/shivsaipanchal07/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/></a><a href="https://github.com/shivsaipanchal" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a><a href="mailto:shivsaipanchal7@gmail.com" aria-label="Email"><Mail size={15}/></a></div>
+        <a className="resume-link" href={`${import.meta.env.BASE_URL}Shiv_Resume.pdf`} target="_blank" rel="noreferrer" aria-label="View and download resume"><FileText size={15}/><span>Resume</span></a>
         <small>© {new Date().getFullYear()} Shivsai Panchal</small>
       </div>
     </aside>
@@ -198,11 +202,6 @@ export default function App() {
         <p className="profile-extra">Currently working as an Automation / Electrical & Instrumentation Trainee, applying PLC/HMI, drives, sensors and maintenance practices in a steel processing environment.</p>
         <a href="tel:+919730687686" className="text-link" aria-label="Call Shivsai Panchal at +91 9730687686">Let’s connect · +91 9730687686 <ArrowUpRight size={14}/></a>
       </div>
-      <div className="profile-stats">
-        <div><b>Current</b><span>JSW MI SSC</span></div>
-        <div><b>AI + Automation</b><span>Focus</span></div>
-      </div>
-      <div className="profile-social"><a href="https://www.linkedin.com/in/shivsaipanchal07/" target="_blank" rel="noreferrer"><Linkedin size={15}/></a><a href="https://github.com/" target="_blank" rel="noreferrer"><Github size={15}/></a><a href="mailto:shivsaipanchal7@gmail.com"><Mail size={15}/></a></div>
     </aside>
 
     <main className="content-column">
